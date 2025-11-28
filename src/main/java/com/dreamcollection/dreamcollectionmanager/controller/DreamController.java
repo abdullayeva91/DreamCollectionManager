@@ -3,6 +3,7 @@ package com.dreamcollection.dreamcollectionmanager.controller;
 import com.dreamcollection.dreamcollectionmanager.service.DreamService;
 import com.dreamcollection.dreamcollectionmanager.model.Dream;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -42,17 +43,17 @@ public class DreamController {
         return ResponseEntity.ok().build();
     }
 
-    @GetMapping("/dreams/{date}")
-    public List<Dream> findByDreamDateAfter(LocalDate date) {
+    @GetMapping("/date")
+    public List<Dream> findByDreamDateAfter(@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
         return dreamService.findByDreamDateAfter(date);
     }
 
     @GetMapping("/dreams")
-    public List<Dream> findByTypeAndIntensityGreaterThan(String type, Integer level) {
+    public List<Dream> findByTypeAndIntensityGreaterThan(@RequestParam String type, @RequestParam Integer level) {
         return dreamService.findByTypeAndIntensityGreaterThan(type, level);
     }
     @GetMapping("/title")
-    public  List<Dream> findByTitleStartingWith(String prefix){
+    public  List<Dream> findByTitleStartingWith(@RequestParam String prefix){
         return dreamService.findByTitleStartingWith(prefix);
     }
 }

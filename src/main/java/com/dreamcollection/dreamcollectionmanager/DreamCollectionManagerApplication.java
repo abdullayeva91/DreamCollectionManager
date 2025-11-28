@@ -35,7 +35,7 @@ public class DreamCollectionManagerApplication {
                 dreamRepository.save(testDream);
 
                 System.out.println("✅ Başlanğıc Test Dream Yaradıldı!");
-                System.out.println("Test üçün POSTMAN-dan GET http://localhost:8080/api/events sorğusunu göndərin.");
+                System.out.println("Test üçün POSTMAN-dan GET http://localhost:8080/api/dreams sorğusunu göndərin.");
             }
         };
     }
